@@ -325,6 +325,8 @@ export function jawab(turns: Turn[], lang: Lang): Answer {
       const input = rapikan({ harga: jutaKeRupiah(hargaJuta), ...kprDefault, dpPersen: dpMentah, tenorTahun: b.tenor ?? lalu.tenor ?? kprDefault.tenorTahun });
       const hasil = simulasi(input);
       const dp = String(Math.round(input.dpPersen * 10) / 10).replace(".", id ? "," : ".");
+      const dpLain = Math.round(input.dpPersen) === 30 ? 20 : 30;
+      const tenorLain = input.tenorTahun === 20 ? 10 : 20;
       const subjek = tipe ? namaUnit(tipe) : t(`rumah seharga ${hargaRingkas(hargaJuta, lang)}`, `a home priced at ${hargaRingkas(hargaJuta, lang)}`);
       return {
         niat: "kpr",
@@ -350,7 +352,9 @@ export function jawab(turns: Turn[], lang: Lang): Answer {
           { kind: "kpr", label: t("Buka di simulasi KPR", "Open in the calculator"), isi: { ...(tipe ? { unit: tipe.slug } : { harga: Math.round(hargaJuta) }), dp: Math.round(input.dpPersen), tenor: input.tenorTahun } },
           ...(tipe ? [{ kind: "survei" as const, label: t("Jadwalkan survei", "Book a visit"), isi: { estate: tipe.estate, unit: tipe.slug } }] : []),
         ],
-        hints: id ? ["Kalau uang muka 30%?", "Tenor 20 tahun", ...(tipe ? [`Stok ${tipe.name}`] : [])] : ["What about 30% down?", "20-year term", ...(tipe ? [`${tipe.name} availability`] : [])],
+        hints: id
+          ? [`Kalau uang muka ${dpLain}%?`, `Tenor ${tenorLain} tahun`, ...(tipe ? [`Stok ${tipe.name}`] : [])]
+          : [`What about ${dpLain}% down?`, `${tenorLain}-year term`, ...(tipe ? [`${tipe.name} availability`] : [])],
       };
     }
 
