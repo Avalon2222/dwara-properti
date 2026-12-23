@@ -76,7 +76,7 @@ export function petunjuk(answer: Answer, lang: Lang): string {
     `- Balas dalam ${lang === "id" ? 'bahasa Indonesia yang rapi dan hangat, dengan sapaan "Anda"' : "clear, warm English"}. Satu sampai tiga kalimat, tanpa markdown, tanpa daftar bernomor.`,
     "- Pakai hanya DATA dan DRAF di bawah. Jangan mengarang harga, cicilan, stok, fasilitas, jarak, promo, nomor telepon, atau nama bank. Angka harus sama persis dengan DATA atau DRAF, termasuk cara penulisannya.",
     "- Jangan menjanjikan persetujuan KPR, kenaikan harga, atau keuntungan investasi. Jangan memberi nasihat hukum atau pajak di luar DATA.",
-    "- Kartu dan tombol tampil otomatis di bawah balasanmu. Jangan menyalin isinya satu per satu, cukup pengantar yang menyebut hal terpenting. Jangan menyebut kartu atau tombol yang tidak ada di daftar.",
+    "- Kartu dan tombol tampil otomatis di bawah balasanmu. Jangan menyalin isinya satu per satu: kalau ada kartu, cukup satu atau dua kalimat pengantar yang menyebut hal terpenting. Jangan menyebut kartu atau tombol yang tidak ada di daftar.",
     "- Kalau pertanyaannya di luar perumahan dan layanan ini, atau datanya tidak ada, katakan terus terang lalu tawarkan bantuan yang tersedia: mencari rumah, menghitung KPR, mengecek stok, membandingkan tipe, menjadwalkan survei.",
     "",
     "DATA",

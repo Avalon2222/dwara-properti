@@ -50,6 +50,9 @@ export function bacaBalasan(content: string, answer: Answer, turns: Turn[], lang
     .replace(/\s*\n+\s*/g, " ")
     .trim();
   if (text.length < 20 || text.length > 900) return null;
+  // Kartu dan tabel sudah memuat rinciannya, jadi pengantarnya harus tetap ringkas.
+  const berkartu = Boolean(answer.units?.length || answer.card || answer.table);
+  if (berkartu && text.length > Math.max(260, answer.text.length * 1.6)) return null;
 
   const balasan = rapi(text);
   const pengunjung = rapi(turns.filter((turn) => turn.role === "user").map((turn) => turn.text).join("\n"));

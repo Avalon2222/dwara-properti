@@ -187,6 +187,13 @@ test("balasan model ditolak kalau memuat angka, tipe, atau janji yang tidak dike
   assert.equal(periksa("Ada Tipe Vara dan Sagara 9 yang cocok untuk anggaran Anda di Depok."), null, "tipe di luar hasil");
   assert.equal(periksa("Silakan hubungi agen kami di 0812 3456 7890 untuk Tipe Vara."), null, "nomor telepon dikarang");
   assert.equal(periksa("Oke."), null);
+  assert.equal(
+    periksa(
+      "Di Depok ada Tipe Vara di Navara Park seharga Rp 2,48 M. Tipe ini punya tiga kamar tidur dan dua kamar mandi di dua lantai, dengan cicilan mulai Rp 15,6 jt per bulan. Lokasinya di Cinere, Depok, dan statusnya indent. Rumah ini masih di bawah anggaran Rp 3 M Anda, jadi bisa menjadi pilihan yang baik untuk keluarga.",
+    ),
+    null,
+    "pengantar mengulang isi kartu",
+  );
   assert.equal(bacaBalasan("bukan json", jawaban, turns, "id"), null);
 });
 
