@@ -206,3 +206,33 @@ test("petunjuk model memuat fakta, draf, dan muat dalam batas", () => {
     assert.ok(isi.length < 12_000, `petunjuk ${lang}: ${isi.length} karakter`);
   }
 });
+
+test("urutan kartu bisa dirujuk: yang kedua, nomor 3, the last one", () => {
+  const daftar = obrolan(["rumah yang ada kolam renang pribadi"]).units!;
+  assert.ok(daftar.length >= 3);
+
+  const kedua = obrolan(["rumah yang ada kolam renang pribadi", "yang kedua cicilannya berapa kalau DP 25%?"]);
+  assert.equal(kedua.niat, "kpr");
+  assert.ok(kedua.card?.title.includes(units.find((unit) => unit.slug === daftar[1])!.name));
+
+  const terakhir = obrolan(["rumah yang ada kolam renang pribadi", "kalau yang terakhir stoknya masih ada?"]);
+  assert.equal(terakhir.niat, "stok");
+  assert.deepEqual(terakhir.units, [daftar.at(-1)]);
+
+  // "Nomor 2" merujuk kartu, bukan menanyakan nomor telepon.
+  const nomor = obrolan(["rumah yang ada kolam renang pribadi", "nomor 2 dong detailnya"]);
+  assert.deepEqual(nomor.units, [daftar[1]]);
+  assert.equal(obrolan(["rumah yang ada kolam renang pribadi", "nomor WA agennya berapa?"]).niat, "kontak");
+
+  const banding = obrolan(["rumah yang ada kolam renang pribadi", "bandingin yang pertama sama yang ketiga"]);
+  assert.equal(banding.niat, "banding");
+  assert.deepEqual(banding.table?.names, [daftar[0], daftar[2]].map((slug) => units.find((unit) => unit.slug === slug)!.name));
+
+  const inggris = obrolan(["homes with a private pool", "tell me about the second one"], "en");
+  assert.deepEqual(inggris.units, [daftar[1]]);
+
+  // Tanpa daftar sebelumnya, atau saat tipe disebut namanya, urutan tidak dipakai.
+  assert.notEqual(obrolan(["yang kedua gimana?"]).niat, "unit");
+  const loft = obrolan(["rumah yang ada kolam renang pribadi", "cicilan Tipe Loft untuk tahun yang pertama berapa?"]);
+  assert.ok(loft.card?.title.includes("Tipe Loft"));
+});

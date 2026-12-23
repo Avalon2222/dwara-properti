@@ -86,9 +86,31 @@ export function cocokFaq(teks: string): Faq | undefined {
   return terbaik;
 }
 
-type Ingatan = { unit?: Unit; estate?: Estate; dp?: number; tenor?: number; harga?: number; cari?: Bacaan };
+type Ingatan = { unit?: Unit; estate?: Estate; dp?: number; tenor?: number; harga?: number; cari?: Bacaan; daftar?: Unit[] };
 
 const adaSaringan = (b: Bacaan) => Boolean(b.kota || b.harga || b.hargaMin || b.kt || b.lantai || b.kolam || b.status || b.urut);
+
+const URUTAN: Record<string, number> = { pertama: 0, kedua: 1, ketiga: 2, satu: 0, dua: 1, tiga: 2, "1": 0, "2": 1, "3": 2, first: 0, second: 1, third: 2, one: 0, two: 1, three: 2, terakhir: -1, last: -1 };
+const POLA_URUTAN = [
+  /\byang (pertama|kedua|ketiga|terakhir)\b/g,
+  /\b(?:nomor|no|opsi|pilihan) (pertama|kedua|ketiga|terakhir|satu|dua|tiga|[123])\b/g,
+  /\bthe (first|second|third|last) (?:one|option|home|house|unit|type)\b/g,
+  /\b(first|second|third|last) one\b/g,
+  /\b(?:number|option) (one|two|three|[123])\b/g,
+];
+
+/** "Yang kedua", "nomor 3", "the last one": merujuk ke urutan kartu yang terakhir tampil. */
+function rujukUrutan(teks: string, daftar: Unit[] | undefined): Unit[] {
+  if (!daftar) return [];
+  const temuan: { unit: Unit; di: number }[] = [];
+  for (const pola of POLA_URUTAN) {
+    for (const cocok of teks.matchAll(pola)) {
+      const unit = daftar.at(URUTAN[cocok[1]]);
+      if (unit && !temuan.some((item) => item.unit.slug === unit.slug)) temuan.push({ unit, di: cocok.index });
+    }
+  }
+  return temuan.sort((a, b) => a.di - b.di).map((item) => item.unit);
+}
 
 /** Hal yang sudah dibicarakan sebelumnya: tipe, perumahan, dan angka KPR terakhir. */
 function ingat(turns: Turn[]): Ingatan {
@@ -104,7 +126,13 @@ function ingat(turns: Turn[]): Ingatan {
       ingatan.estate = kawasan[0];
       if (ingatan.unit && ingatan.unit.estate !== kawasan[0].slug) ingatan.unit = undefined;
     }
-    if (turn.role !== "user") continue;
+    if (turn.role !== "user") {
+      // Urutan kartu yang terakhir ditampilkan, supaya "yang kedua" bisa dirujuk.
+      const kurung = turn.text.match(/\[([^\]]+)\]\s*$/);
+      const urut = kurung ? kurung[1].split(";").flatMap((nama) => bacaUnit(rapi(nama)).slice(0, 1)) : disebut;
+      if (urut.length >= 2) ingatan.daftar = urut;
+      continue;
+    }
     const b = baca(teks);
     if (b.dp && b.dp > 0) ingatan.dp = b.dp;
     if (b.tenor) ingatan.tenor = b.tenor;
@@ -121,6 +149,10 @@ export function jawab(turns: Turn[], lang: Lang): Answer {
   const teks = rapi(turns.at(-1)?.text ?? "");
   const b = baca(teks);
   const lalu = ingat(turns.slice(0, -1));
+  // Urutan hanya dipakai kalau tidak ada tipe yang disebut namanya, kecuali saat membandingkan.
+  const dirujuk = rujukUrutan(teks, lalu.daftar).filter((unit) => !b.units.some((lain) => lain.slug === unit.slug));
+  const pakaiUrutan = dirujuk.length > 0 && (b.units.length === 0 || R.banding.test(teks));
+  if (pakaiUrutan) b.units = [...dirujuk, ...b.units];
   const kata = teks.split(" ").filter(Boolean).length;
   const perBulan = t("per bulan", "a month");
 
@@ -396,7 +428,7 @@ export function jawab(turns: Turn[], lang: Lang): Answer {
   if (soal && (R.definisi.test(teks) || !(soal.id === "indent" && sedangCari))) return jawabFaq(soal);
 
   // Kontak
-  if (R.kontak.test(teks) && !R.stok.test(teks)) {
+  if (R.kontak.test(teks) && !R.stok.test(teks) && !pakaiUrutan) {
     return {
       niat: "kontak",
       text: t(
