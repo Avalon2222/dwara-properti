@@ -111,7 +111,7 @@ npm run typecheck
 npm run build
 ```
 
-Variabel lingkungan bersifat opsional, contohnya ada di `.env.example`.
+Variabel lingkungan bersifat opsional. Untuk menyalakan model bahasa di asisten, salin `.env.example` menjadi `.env.local`, lalu isi `GROQ_API_KEY` dengan kunci dari [console.groq.com](https://console.groq.com/keys). Di Vercel, tambahkan variabel yang sama di pengaturan proyek lalu deploy ulang.
 
 ## Struktur
 
