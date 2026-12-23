@@ -1,0 +1,326 @@
+{
+ "arunya-arun-ext": [
+  1440,
+  960
+ ],
+ "arunya-arun-fasad": [
+  1440,
+  2160
+ ],
+ "arunya-arun-keluarga": [
+  1440,
+  960
+ ],
+ "arunya-arun-santai": [
+  1440,
+  960
+ ],
+ "arunya-arun-senja": [
+  1440,
+  960
+ ],
+ "arunya-arun-tidur": [
+  1440,
+  960
+ ],
+ "arunya-giri-dapur": [
+  1440,
+  960
+ ],
+ "arunya-giri-ext": [
+  1440,
+  1080
+ ],
+ "arunya-giri-keluarga": [
+  1440,
+  1080
+ ],
+ "arunya-giri-tidur": [
+  1440,
+  960
+ ],
+ "fas-bermain": [
+  1440,
+  954
+ ],
+ "fas-clubhouse": [
+  1440,
+  1440
+ ],
+ "fas-dek": [
+  1440,
+  1080
+ ],
+ "fas-gym": [
+  1440,
+  960
+ ],
+ "fas-kafe": [
+  1440,
+  987
+ ],
+ "fas-kolam": [
+  1440,
+  960
+ ],
+ "fas-kolam-langit": [
+  1440,
+  960
+ ],
+ "fas-kolam-taman": [
+  1440,
+  960
+ ],
+ "fas-taman": [
+  1440,
+  960
+ ],
+ "kawasan-atap": [
+  1440,
+  960
+ ],
+ "kawasan-udara": [
+  1440,
+  1023
+ ],
+ "kayana-loft-dapur": [
+  1440,
+  1920
+ ],
+ "kayana-loft-ext": [
+  1440,
+  1440
+ ],
+ "kayana-loft-keluarga": [
+  1440,
+  1080
+ ],
+ "kayana-loft-tidur": [
+  1440,
+  960
+ ],
+ "kayana-teras-dapur": [
+  1440,
+  960
+ ],
+ "kayana-teras-ext": [
+  1440,
+  960
+ ],
+ "kayana-teras-keluarga": [
+  1440,
+  1080
+ ],
+ "kayana-teras-mandi": [
+  1440,
+  1080
+ ],
+ "kayana-teras-tidur": [
+  1440,
+  960
+ ],
+ "lembayung-rembang-ext": [
+  1440,
+  960
+ ],
+ "lembayung-rembang-keluarga": [
+  1440,
+  979
+ ],
+ "lembayung-rembang-santai": [
+  1440,
+  960
+ ],
+ "lembayung-rembang-taman": [
+  1440,
+  960
+ ],
+ "lembayung-rembang-tidur": [
+  1440,
+  2160
+ ],
+ "lembayung-senja-dapur": [
+  1440,
+  960
+ ],
+ "lembayung-senja-ext": [
+  1440,
+  960
+ ],
+ "lembayung-senja-keluarga": [
+  1440,
+  981
+ ],
+ "lembayung-senja-makan": [
+  1440,
+  960
+ ],
+ "lembayung-senja-mandi": [
+  1440,
+  960
+ ],
+ "lembayung-senja-pintu": [
+  1440,
+  2160
+ ],
+ "lembayung-senja-teras": [
+  1440,
+  960
+ ],
+ "lembayung-senja-tidur": [
+  1440,
+  960
+ ],
+ "navara-nava-belakang": [
+  1440,
+  1192
+ ],
+ "navara-nava-dapur": [
+  1440,
+  960
+ ],
+ "navara-nava-ext": [
+  1440,
+  960
+ ],
+ "navara-nava-keluarga": [
+  1440,
+  960
+ ],
+ "navara-nava-tidur": [
+  1440,
+  961
+ ],
+ "navara-vara-dapur": [
+  1440,
+  960
+ ],
+ "navara-vara-ext": [
+  1440,
+  961
+ ],
+ "navara-vara-keluarga": [
+  1440,
+  960
+ ],
+ "navara-vara-tidur": [
+  1440,
+  810
+ ],
+ "sagara-12-dapur": [
+  1440,
+  954
+ ],
+ "sagara-12-ext": [
+  1440,
+  960
+ ],
+ "sagara-12-keluarga": [
+  1440,
+  960
+ ],
+ "sagara-12-lounge": [
+  1440,
+  960
+ ],
+ "sagara-12-mandi": [
+  1440,
+  980
+ ],
+ "sagara-12-tidur": [
+  1440,
+  960
+ ],
+ "sagara-9-dapur": [
+  1440,
+  997
+ ],
+ "sagara-9-ext": [
+  1440,
+  961
+ ],
+ "sagara-9-keluarga": [
+  1440,
+  960
+ ],
+ "sagara-9-mandi": [
+  1440,
+  2160
+ ],
+ "sagara-9-tidur": [
+  1440,
+  960
+ ],
+ "sagara-grand-dapur": [
+  1440,
+  2160
+ ],
+ "sagara-grand-ext": [
+  1440,
+  1080
+ ],
+ "sagara-grand-keluarga": [
+  1440,
+  960
+ ],
+ "sagara-grand-mandi": [
+  1440,
+  961
+ ],
+ "sagara-grand-tidur": [
+  1440,
+  1440
+ ],
+ "samara-danau-ext": [
+  1440,
+  960
+ ],
+ "samara-danau-keluarga": [
+  1440,
+  760
+ ],
+ "samara-danau-mandi": [
+  1440,
+  960
+ ],
+ "samara-danau-santai": [
+  1440,
+  810
+ ],
+ "samara-danau-tidur": [
+  1440,
+  1440
+ ],
+ "samara-tepian-dapur": [
+  1440,
+  960
+ ],
+ "samara-tepian-ext": [
+  1440,
+  955
+ ],
+ "samara-tepian-keluarga": [
+  1440,
+  810
+ ],
+ "samara-tepian-mandi": [
+  1440,
+  960
+ ],
+ "samara-tepian-tidur": [
+  1440,
+  960
+ ],
+ "villa-kolam-senja": [
+  1440,
+  960
+ ],
+ "villa-palma": [
+  1440,
+  960
+ ],
+ "villa-tropis": [
+  1440,
+  960
+ ]
+}
