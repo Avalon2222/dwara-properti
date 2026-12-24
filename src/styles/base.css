@@ -531,6 +531,31 @@ html[data-film] .header {
   }
 }
 
+/* Layar sempit: tombol di header dirapatkan supaya tombol menu tetap muat. */
+@media (max-width: 359px) {
+  .header .wrap {
+    gap: 10px;
+  }
+
+  .header .logo {
+    gap: 7px;
+    font-size: 1.36rem;
+  }
+
+  .header-tools {
+    gap: 4px;
+  }
+
+  .header .lang button {
+    min-width: 26px;
+  }
+
+  .header .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
 /* Bagian halaman */
 .section {
   padding: clamp(64px, 9vw, 128px) 0;

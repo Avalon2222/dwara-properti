@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import { Icon, Mark } from "@/components/Icon";
 import { useLang } from "@/components/LangProvider";
 import { useStore } from "@/components/Store";
 import { estates } from "@/content/estates";
 import { site } from "@/content/site";
+import { keAtas } from "@/lib/jembatan";
 import { tx } from "@/lib/types";
 
 const nav = [
@@ -48,6 +51,25 @@ function LangSwitch() {
   );
 }
 
+/** Logo yang selalu membawa ke paling atas beranda, juga saat beranda sedang terbuka. */
+function LogoLink({ size, onGo }: { size?: number; onGo?: () => void }) {
+  const { t } = useLang();
+  const pathname = usePathname();
+  const klik = (event: MouseEvent<HTMLAnchorElement>) => {
+    onGo?.();
+    if (pathname !== "/" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Link ke halaman yang sama tidak selalu menggulir sampai atas, jadi digulir sendiri.
+    event.preventDefault();
+    keAtas();
+  };
+  return (
+    <Link href="/" className="logo" aria-label={`${site.name}, ${t(site.descriptor)}`} onClick={klik}>
+      <Mark size={size} />
+      {site.name}
+    </Link>
+  );
+}
+
 export function Header() {
   const { t } = useLang();
   const { favs, compare } = useStore();
@@ -75,10 +97,7 @@ export function Header() {
     <>
       <header className="header">
         <div className="wrap">
-          <Link href="/" className="logo" aria-label={`${site.name}, ${t(site.descriptor)}`}>
-            <Mark />
-            {site.name}
-          </Link>
+          <LogoLink />
           <nav className="nav" aria-label={t(tx("Navigasi utama", "Main navigation"))}>
             {nav.map((item) => (
               <Link key={item.href} href={item.href}>
@@ -107,10 +126,7 @@ export function Header() {
       </header>
       <div className="drawer" data-open={open ? "" : undefined} aria-hidden={!open} inert={!open}>
         <div className="drawer-top">
-          <span className="logo">
-            <Mark />
-            {site.name}
-          </span>
+          <LogoLink onGo={() => setOpen(false)} />
           <button type="button" className="icon-btn" aria-label={t(tx("Tutup menu", "Close menu"))} onClick={() => setOpen(false)}>
             <Icon name="close" />
           </button>
@@ -139,10 +155,7 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <span className="logo">
-              <Mark size={30} />
-              {site.name}
-            </span>
+            <LogoLink size={30} />
             <p className="footer-about">
               {t(
                 tx(
@@ -213,7 +226,8 @@ export function Footer() {
             </a>
             .
           </p>
-          <p>
+          {/* Halaman dirender saat build, jadi tahunnya boleh berbeda dengan tahun di browser. */}
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {site.official ? site.legal : `${site.name} (${t(tx("contoh", "sample"))})`}
           </p>
         </div>
