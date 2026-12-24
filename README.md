@@ -2,7 +2,7 @@
 
 **Enam perumahan pilihan. Satu pintu untuk menemukannya.** Situs agen properti perumahan dengan tur rumah yang digerakkan gulir: dari deretan perumahan, kamera mendekat ke satu rumah, pintunya terbuka, lalu berjalan dari ruang keluarga sampai kamar tidur.
 
-**Demo:** https://dwara-properti.vercel.app
+**Demo:** https://dwara.adfastones.com
 
 > **Proyek konsep** rancangan [ADFA STONES](https://adfastones.com/?ref=dwara-properti). Dwara adalah nama contoh. Perumahan, pengembang, harga, stok kavling, testimoni, dan alamat di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
 
@@ -137,7 +137,7 @@ Kode dirilis dengan lisensi [MIT](LICENSE).
 
 **Six curated estates. One door to find yours.** A residential property agency site built around a scroll-driven home tour: from a wall of estates, the camera closes in on one house, the door opens, and you walk from the living room to the bedroom.
 
-**Demo:** https://dwara-properti.vercel.app/?lang=en
+**Demo:** https://dwara.adfastones.com/?lang=en
 
 > A **concept project** by [ADFA STONES](https://adfastones.com/?ref=dwara-properti). Dwara is a sample name. The estates, developers, prices, lot stock, testimonials, and addresses are sample data that show how the site works.
 
