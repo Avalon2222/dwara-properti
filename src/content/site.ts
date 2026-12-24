@@ -16,7 +16,7 @@ export const site = {
     address: tx("Galeri pemasaran: Jl. Contoh Raya No. 12, Jakarta Selatan", "Sales gallery: Jl. Contoh Raya No. 12, South Jakarta"),
     hours: tx("Setiap hari, 09.00 sampai 18.00 WIB", "Daily, 09.00 to 18.00 WIB"),
   },
-  studio: { name: "ADFA STONES", url: "https://adfa-stones.vercel.app/?ref=dwara-properti" },
+  studio: { name: "ADFA STONES", url: "https://adfastones.com/?ref=dwara-properti" },
   assistant: "Dara",
 };
 

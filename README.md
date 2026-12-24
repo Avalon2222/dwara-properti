@@ -4,7 +4,7 @@
 
 **Demo:** https://dwara-properti.vercel.app
 
-> **Proyek konsep** rancangan [ADFA STONES](https://adfa-stones.vercel.app/?ref=dwara-properti). Dwara adalah nama contoh. Perumahan, pengembang, harga, stok kavling, testimoni, dan alamat di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
+> **Proyek konsep** rancangan [ADFA STONES](https://adfastones.com/?ref=dwara-properti). Dwara adalah nama contoh. Perumahan, pengembang, harga, stok kavling, testimoni, dan alamat di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
 
 ![Beranda](docs/screenshots/beranda.jpg)
 
@@ -139,7 +139,7 @@ Kode dirilis dengan lisensi [MIT](LICENSE).
 
 **Demo:** https://dwara-properti.vercel.app/?lang=en
 
-> A **concept project** by [ADFA STONES](https://adfa-stones.vercel.app/?ref=dwara-properti). Dwara is a sample name. The estates, developers, prices, lot stock, testimonials, and addresses are sample data that show how the site works.
+> A **concept project** by [ADFA STONES](https://adfastones.com/?ref=dwara-properti). Dwara is a sample name. The estates, developers, prices, lot stock, testimonials, and addresses are sample data that show how the site works.
 
 What is inside:
 
