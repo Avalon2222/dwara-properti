@@ -7,9 +7,17 @@ export const PERISTIWA = { filter: "dwara:filter", kpr: "dwara:kpr", survei: "dw
 export type IsiKpr = { unit?: string; harga?: number; dp?: number; tenor?: number; penghasilan?: number };
 export type IsiSurvei = { estate?: string; unit?: string };
 
+const gerak = (): ScrollBehavior => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
+
 function gulirKe(id: string) {
   const tujuan = document.getElementById(id);
-  if (tujuan) tujuan.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (tujuan) tujuan.scrollIntoView({ behavior: gerak(), block: "start" });
+}
+
+/** Menggulir ke paling atas dan melepas #bagian dari alamat. */
+export function keAtas() {
+  if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  window.scrollTo({ top: 0, behavior: gerak() });
 }
 
 function kirim<T>(nama: string, detail: T, id: string) {

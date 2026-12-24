@@ -8,6 +8,7 @@ import { estateBySlug } from "@/content/estates";
 import { unitBySlug } from "@/content/units";
 import { ukuranRuang } from "@/lib/denah";
 import { hargaRingkas, ukuran } from "@/lib/format";
+import { keAtas } from "@/lib/jembatan";
 import aset from "./aset.json";
 import { Stage } from "./gl";
 import type { Img } from "./gl";
@@ -407,7 +408,9 @@ export function Film({ scene, layout, lead, tail, id }: Props) {
 
         <div ref={hud} className="film-hud" aria-hidden="true">
           <div className="film-top">
-            <span className="film-brand">Dwara</span>
+            <button type="button" className="film-brand" onClick={keAtas} tabIndex={-1}>
+              Dwara
+            </button>
             <button type="button" className="film-skip" onClick={skip} tabIndex={-1}>
               {lang === "id" ? "Lewati tur" : "Skip the tour"}
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
