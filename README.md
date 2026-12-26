@@ -131,7 +131,7 @@ Foto rumah dan interior berasal dari [Unsplash](https://unsplash.com) dan dipaka
 
 ## Lisensi
 
-Kode dirilis dengan lisensi [MIT](LICENSE).
+Hak cipta dilindungi, bukan open source. Lihat [LICENSE](LICENSE).
 
 ## 🇬🇧 In English
 
